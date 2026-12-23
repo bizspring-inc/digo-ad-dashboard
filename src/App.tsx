@@ -44,9 +44,9 @@ import {
 
 
 // ── Supabase Config ──────────────────────────────────
-const SUPABASE_URL = 'https://ihzttwgqahhzlrqozleh.supabase.co';
-const SUPABASE_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImloenR0d2dxYWhoemxycW96bGVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDk1Nzc4ODYsImV4cCI6MjA2NTE1Mzg4Nn0.RCa4oahcW4grLkRdW33tph0LJfwwIL7RPe87smUZTmo';
+// 접속 정보는 빌드 환경변수로만 받는다. publishable 키(sb_publishable_…)만 넣는다.
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? '';
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '';
 
 async function rpc<T = unknown>(fn: string, params: Record<string, unknown> = {}): Promise<T | null> {
   try {
@@ -54,7 +54,6 @@ async function rpc<T = unknown>(fn: string, params: Record<string, unknown> = {}
       method: 'POST',
       headers: {
         apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(params),
